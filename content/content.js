@@ -130,6 +130,20 @@
     const node = lastNodes[Number(key)];
     if (node && node.element) {
       node.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Move keyboard focus to the violating element itself so a screen
+      // reader announces it, not just a visual overlay box. Elements that
+      // aren't natively focusable (e.g. a <div>) get a temporary tabindex,
+      // removed on blur so we don't permanently alter the page's tab order.
+      const addedTabIndex = !node.element.hasAttribute('tabindex');
+      if (addedTabIndex) node.element.setAttribute('tabindex', '-1');
+      node.element.focus({ preventScroll: true });
+      if (addedTabIndex) {
+        node.element.addEventListener(
+          'blur',
+          () => node.element.removeAttribute('tabindex'),
+          { once: true }
+        );
+      }
     }
     if (box) box.classList.add('a11y-scanner-flash');
   }

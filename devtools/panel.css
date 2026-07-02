@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: #222;
+}
+
+.a11y-panel {
+  padding: 12px;
+}
+
+.a11y-toolbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.a11y-scope {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.a11y-scope legend {
+  font-size: 11px;
+  color: #666;
+  padding: 0 4px;
+}
+
+.a11y-scope label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#selector-input {
+  width: 240px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 4px 6px;
+}
+
+.a11y-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.a11y-actions button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.a11y-results {
+  max-width: 720px;
+}

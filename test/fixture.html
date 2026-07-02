@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A11y Scanner Test Fixture</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+      }
+      section {
+        border: 1px dashed #999;
+        padding: 1rem;
+        margin-bottom: 2rem;
+      }
+      .low-contrast {
+        color: #aaa;
+        background: #fff;
+      }
+      .clean {
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>A11y Scanner Test Fixture</h1>
+    <p>
+      This page has intentional accessibility violations for manually testing the
+      A11y Scanner extension. Scan the whole page, then try scoping a scan to
+      <code>#section-a</code> or <code>#section-b</code> individually.
+    </p>
+
+    <section id="section-a">
+      <h2>Section A</h2>
+
+      <!-- image-alt: missing alt attribute (critical) -->
+      <img src="https://via.placeholder.com/80" width="80" height="80" />
+
+      <!-- label: input with no associated label (critical) -->
+      <p>
+        <input type="text" placeholder="Your name" />
+      </p>
+
+      <!-- link-name: link with no accessible text (serious) -->
+      <p><a href="#"></a></p>
+
+      <p class="low-contrast">
+        This text has intentionally low color contrast against its background.
+      </p>
+    </section>
+
+    <section id="section-b">
+      <h2>Section B</h2>
+
+      <!-- button-name: button with no accessible text (critical) -->
+      <button></button>
+
+      <!-- duplicate-id-active: two focusable elements sharing an id (minor/serious) -->
+      <button id="dup-id">First</button>
+      <button id="dup-id">Second</button>
+
+      <!-- aria role misuse: div acting as a button without required attributes -->
+      <div role="button">Click me</div>
+
+      <p class="clean">This paragraph in Section B has no violations.</p>
+    </section>
+  </body>
+</html>

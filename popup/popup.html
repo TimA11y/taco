@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>A11y Scanner</title>
+    <link rel="stylesheet" href="../shared/results.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="a11y-popup">
+      <h1>A11y Scanner</h1>
+
+      <fieldset class="a11y-scope">
+        <legend>Scan scope</legend>
+        <label>
+          <input type="radio" name="scope" value="page" checked />
+          Whole page
+        </label>
+        <label>
+          <input type="radio" name="scope" value="selector" />
+          Part of page (CSS selector)
+        </label>
+        <input type="text" id="selector-input" placeholder="e.g. #main-content" disabled />
+      </fieldset>
+
+      <div class="a11y-actions">
+        <button id="run-scan">Run scan</button>
+        <button id="clear-highlights" type="button">Clear highlights</button>
+      </div>
+
+      <div id="results" class="a11y-results" aria-live="polite"></div>
+    </main>
+
+    <script src="../shared/messages.js"></script>
+    <script src="../shared/render-results.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

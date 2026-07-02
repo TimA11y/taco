@@ -1,0 +1,85 @@
+.a11y-results-summary {
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.a11y-results-error {
+  color: #d32f2f;
+  padding: 8px 0;
+}
+
+.a11y-results-empty {
+  color: #2e7d32;
+  padding: 8px 0;
+}
+
+.a11y-results-group h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 12px 0 4px;
+}
+
+.a11y-results-group-critical h2,
+.a11y-results-group-serious h2 {
+  color: #d32f2f;
+}
+
+.a11y-results-group-moderate h2 {
+  color: #f57c00;
+}
+
+.a11y-results-group-minor h2 {
+  color: #a68b00;
+}
+
+.a11y-rule {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.a11y-rule-title {
+  font-weight: 600;
+}
+
+.a11y-rule-desc {
+  color: #555;
+  margin: 4px 0;
+}
+
+.a11y-rule-link {
+  font-size: 12px;
+}
+
+.a11y-node-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.a11y-node {
+  cursor: pointer;
+  border-top: 1px dashed #eee;
+  padding: 4px 0;
+}
+
+.a11y-node:hover,
+.a11y-node:focus {
+  background: #f5f5f5;
+  outline: none;
+}
+
+.a11y-node-target {
+  display: block;
+  font-size: 12px;
+  color: #1976d2;
+  word-break: break-all;
+}
+
+.a11y-node-summary {
+  font-size: 12px;
+  color: #666;
+  white-space: pre-line;
+}

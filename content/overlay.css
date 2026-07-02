@@ -1,0 +1,47 @@
+#__a11y-scanner-overlay-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.a11y-scanner-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.a11y-scanner-impact-critical,
+.a11y-scanner-impact-serious {
+  border-color: #d32f2f;
+  background: rgba(211, 47, 47, 0.12);
+}
+
+.a11y-scanner-impact-moderate {
+  border-color: #f57c00;
+  background: rgba(245, 124, 0, 0.12);
+}
+
+.a11y-scanner-impact-minor {
+  border-color: #fbc02d;
+  background: rgba(251, 192, 45, 0.12);
+}
+
+.a11y-scanner-flash {
+  animation: a11y-scanner-flash 0.6s ease-in-out 2;
+}
+
+@keyframes a11y-scanner-flash {
+  0%,
+  100% {
+    outline: 3px solid transparent;
+  }
+  50% {
+    outline: 3px solid #1976d2;
+  }
+}
